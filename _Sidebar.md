@@ -1,3 +1,4 @@
+![letnet](https://github.com/linyicheng1/LET-NET-Train/assets/50650063/66c8142d-a9e1-4124-8e56-e0ae77c17120)
 - [1. 代码逻辑介绍](https://github.com/linyicheng1/LET-NET-Train/wiki/1)
 - [2. 重投影损失函数](https://github.com/linyicheng1/LET-NET-Train/wiki/1)
 - [3. Peaky 损失函数](https://github.com/linyicheng1/LET-NET-Train/wiki/1)
