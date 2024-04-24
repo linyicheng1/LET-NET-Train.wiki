@@ -1,6 +1,4 @@
 
-![letnet](https://github.com/linyicheng1/LET-NET-Train/assets/50650063/22e1bd6e-f922-40ff-be4d-ec2deb781761)
-
 ## Welcome to the LET-NET-Train wiki!
 
 We will carefully introduce the code logic of this project and the principles of loss function design.
