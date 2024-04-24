@@ -14,7 +14,7 @@ We will carefully introduce the code logic of this project and the principles of
 
 [6. NRE loss function](1)
 
-[6. Mask NRE loss function](1)
+[7. Mask NRE loss function](1)
 
 
 我们将仔细介绍本项目的代码逻辑以及损失函数设计原理。
