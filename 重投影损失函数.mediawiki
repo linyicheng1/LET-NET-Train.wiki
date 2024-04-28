@@ -22,7 +22,7 @@ $$
 其中 $th$ 是用于判断是否有匹配对的阈值，通常被设置为3。遍历两图像中所有特征点，计算两图像中所有特征点的重投影距离，得到平均重投影误差作为最终的重投影损失
 
 $$
-\mathcal{L}_{rp} = \frac{\sum_{i=0}^{N-1}\mathrm{dist}^{i}_{AB}}{N} + \frac{\sum_{i=0}^{M-1} \mathrm{dist}^{i}_{BA}}{M},
+\mathcal{L}_{rp} = \frac{\sum_{\mathbf{p}_A \in I_A}\mathrm{dist}^{\mathbf{p}_A}_{AB}}{N} + \frac{\sum_{\mathbf{p}_B \in I_B} \mathrm{dist}^{\mathbf{p}_B}_{BA}}{M},
 $$
 
 其中 ${N,M} $分别表示 $I_B$ 和 $I_A$中关键点的数量。
