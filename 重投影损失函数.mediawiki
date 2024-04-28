@@ -1,0 +1,28 @@
+一个好的关键点在不同角度和光照下得到的图片中都应当被稳定提取。关键点的一个重要评价指标——重复率很好的描述了算法提取关键点的稳定性。
+重投影函数直接由重复率的定义而来，目标是得到可重复提取的关键点。对于图像 $\mathbf{I}_A$ 中的任一特征点 $\mathbf{p}_A$ ，经过投影变换到图 $\mathbf{I}_B$ 后的坐标 $\mathbf{p}_{AB}$ 定义为
+
+$$
+\mathbf{p}_{AB} = \mathbf{Warp}(\mathbf{p}_A),
+$$
+
+其中 $\mathbf{Warp}()$ 函数可以是在同一平面下的单应变化，也可以采用深度信息和姿态信息计算的投影关系。计算 $\mathbf{p}_A$ 和图像 $I_B$ 中关键点的距离最小值为
+
+$$
+\mathrm{dist}_{AB}^{\mathbf{p}_A} = \min_{\mathbf{p}_B \in I_B} \|\mathbf{p}_{AB} - \mathbf{p}_B\|,
+$$
+
+其中 $\| \cdot \|$ 是二范数。若其中最小值在阈值范围内，则认为是同一个点并计算重投影误差，而若全都大于阈值则认为匹配为空并不计算重投影损失，因此修正的重投影距离为
+
+$$
+\widetilde{\mathrm{dist}}_{AB}^{\mathbf{p}_A} = \left\{\begin{matrix}
+\mathrm{dist}_{AB}^{\mathbf{p}_A}, \quad  \mathrm{dist}_{AB}^{\mathbf{p}_A} < th \\ 0, \quad \qquad \mathrm{dist}_{AB}^{\mathbf{p}_A} > th
+\end{matrix}\right.
+$$
+
+其中 $th$ 是用于判断是否有匹配对的阈值，通常被设置为3。遍历两图像中所有特征点，计算两图像中所有特征点的重投影距离，得到平均重投影误差作为最终的重投影损失
+
+$$
+\mathcal{L}_{rp} = \frac{\sum_{i=0}^{N-1}\mathrm{dist}^{i}_{AB}}{N} + \frac{\sum_{i=0}^{M-1} \mathrm{dist}^{i}_{BA}}{M},
+$$
+
+其中 ${N,M} $分别表示 $I_B$ 和 $I_A$中关键点的数量。
